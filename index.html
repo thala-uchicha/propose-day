@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devang ❤️ Madhura</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #12001a, #4d0033);
+    color: white;
+}
+
+/* container */
+#app {
+    margin-top: 70px;
+    padding: 15px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #ffb3d9;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ffd6ea;
+}
+
+/* envelope animation */
+.envelope {
+    width: 260px;
+    height: 170px;
+    margin: auto;
+    background: #ff4d88;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 0 20px hotpink;
+    animation: flyIn 2s ease-in-out;
+}
+
+@keyframes flyIn {
+    from { transform: translateY(-400px) rotate(-15deg); opacity: 0; }
+    to { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+/* envelope flap */
+.flap {
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 90px solid #ff80b3;
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 10px;
+}
+
+/* letter inside */
+.letter {
+    width: 220px;
+    height: 130px;
+    background: white;
+    border-radius: 12px;
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    transform: translateY(60px);
+    opacity: 0;
+    transition: 1s;
+    padding: 12px;
+    color: #b30059;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* open animation */
+.open .letter {
+    transform: translateY(-50px);
+    opacity: 1;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    transform-origin: top;
+    transition: 1s;
+}
+
+/* buttons */
+button {
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    margin-top: 18px;
+    cursor: pointer;
+    background: #ff4d88;
+    color: white;
+    box-shadow: 0 0 15px #ff4d88;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* password input */
+input {
+    padding: 12px;
+    border-radius: 15px;
+    border: none;
+    width: 240px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    margin-top: 12px;
+}
+
+/* reel */
+.reel-box {
+    margin-top: 25px;
+}
+
+.photo {
+    width: 290px;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 0 25px hotpink;
+    animation: slideRight 2.6s ease-in-out;
+}
+
+.caption {
+    margin-top: 12px;
+    font-size: 18px;
+    color: #ffd6ea;
+    animation: fadeUp 1.8s ease-in-out;
+}
+
+.loveline {
+    margin-top: 10px;
+    font-size: 17px;
+    color: #ffb3d9;
+    font-style: italic;
+    animation: fadeUp 1.8s ease-in-out;
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(170px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* proposal buttons */
+#yesBtn {
+    background: #ff4d88;
+    color: white;
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    position: absolute;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    opacity: 0.75;
+    animation: float 7s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 0.8; }
+    to   { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+    <h1>💌 A Letter For Madhura 💖</h1>
+    <p>Tap to open it 😌</p>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">For My Rasmalai 🤍</div>
+    </div>
+
+    <button onclick="openEnvelope()">Open Letter ✨</button>
+</div>
+
+<audio id="music" src="love.mp3" loop></audio>
+
+<script>
+const music = document.getElementById("music");
+
+function openEnvelope() {
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        showPasswordScreen();
+    }, 1500);
+}
+
+/* PASSWORD SCREEN */
+function showPasswordScreen() {
+    document.getElementById("app").innerHTML = `
+        <h1>🔐 Secret Lock 💖</h1>
+        <p>Hint: What do I call you? 😌</p>
+
+        <input type="text" id="password" placeholder="Enter password...">
+        <br>
+        <button onclick="unlock()">Unlock ❤️</button>
+
+        <p id="msg" style="margin-top:15px; color:#ffb3d9;"></p>
+    `;
+}
+
+function unlock() {
+    const pass = document.getElementById("password").value.toLowerCase().trim();
+    const msg = document.getElementById("msg");
+
+    if (pass === "rasmalai") {
+        msg.innerHTML = "Unlocked Successfully 😍🔓";
+        setTimeout(showReel, 1200);
+    } else {
+        msg.innerHTML = "Wrong password 😭 Only Rasmalai can unlock 💔";
+    }
+}
+
+/* REEL SCREEN */
+function showReel() {
+    music.play();
+
+    document.getElementById("app").innerHTML = `
+        <h1>💖 Hey Madhura 💖</h1>
+        <p id="typing"></p>
+
+        <div class="reel-box" id="reelBox"></div>
+
+        <button onclick="showProposal()">Next Surprise 💍</button>
+    `;
+
+    typeLetter();
+    startReel();
+}
+
+function typeLetter() {
+    const lines = [
+        "Madhura… you are my favorite feeling.",
+        "You are my Rasmalai 🤍",
+        "My Sweeta 🍯",
+        "My Chimni 🫶",
+        "Your smile is my peace.",
+        "And I just want you forever ❤️"
+    ];
+
+    let i = 0;
+    const typing = document.getElementById("typing");
+
+    function nextLine() {
+        if (i < lines.length) {
+            typing.innerHTML = lines[i];
+            i++;
+            setTimeout(nextLine, 2500);
+        }
+    }
+    nextLine();
+}
+
+function startReel() {
+    const slides = [
+        { img: "pic1.jpg", caption: "Madhura 💖", line: "You look like a dream that came true." },
+        { img: "pic2.jpg", caption: "My Cutie 🫶", line: "Your smile is my favorite comfort." },
+        { img: "pic3.jpg", caption: "My Rasmalai 🤍", line: "I choose you — today, tomorrow, always." }
+    ];
+
+    let i = 0;
+    const reelBox = document.getElementById("reelBox");
+
+    const image = document.createElement("img");
+    image.className = "photo";
+
+    const caption = document.createElement("div");
+    caption.className = "caption";
+
+    const line = document.createElement("div");
+    line.className = "loveline";
+
+    reelBox.appendChild(image);
+    reelBox.appendChild(caption);
+    reelBox.appendChild(line);
+
+    function showSlide() {
+        image.style.animation = "none";
+        caption.style.animation = "none";
+        line.style.animation = "none";
+
+        image.offsetHeight;
+        caption.offsetHeight;
+        line.offsetHeight;
+
+        image.style.animation = "slideRight 2.6s ease-in-out";
+        caption.style.animation = "fadeUp 1.8s ease-in-out";
+        line.style.animation = "fadeUp 1.8s ease-in-out";
+
+        image.src = slides[i].img;
+        caption.innerText = slides[i].caption;
+        line.innerText = slides[i].line;
+
+        i = (i + 1) % slides.length;
+    }
+
+    showSlide();
+    setInterval(showSlide, 4200);
+}
+
+/* PROPOSAL YES/NO */
+function showProposal() {
+    document.getElementById("app").innerHTML = `
+        <h1>💍 Madhura... 💖</h1>
+        <p style="font-size:20px;">
+            I don’t want temporary love.<br>
+            I want you in my life forever.<br><br>
+            Will you be mine? 🥺❤️
+        </p>
+
+        <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+        <button id="noBtn" onclick="runAway()">NO 😢</button>
+
+        <p id="finalMsg" style="margin-top:20px; font-size:18px;"></p>
+    `;
+}
+
+/* NO runs away */
+const noTexts = [
+    "Madhura please 🥺",
+    "Rasmalaii don’t say no 😭",
+    "Only YES option allowed 😤❤️",
+    "Chimni please 🫶",
+    "Sweeta please 🥺💖"
+];
+
+let n = 0;
+
+function runAway() {
+    const btn = document.getElementById("noBtn");
+
+    btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+
+    document.getElementById("finalMsg").innerText = noTexts[n];
+    n = (n + 1) % noTexts.length;
+}
+
+/* YES clicked */
+function yesClicked() {
+    document.getElementById("app").innerHTML = `
+        <h1>YAYYYY 😭❤️💍</h1>
+        <p style="font-size:20px;">
+            Madhura… you just made me the happiest person.<br><br>
+            I promise you one thing:<br>
+            Effort, loyalty, love and respect… always.<br><br>
+            You are my Rasmalai 🤍<br>
+            My Sweeta 🍯<br>
+            My Chimni 🫶<br><br>
+            Happy Propose Day ❤️🌹
+        </p>
+
+        <h2>Devang ❤️ Madhura</h2>
+    `;
+}
+
+/* hearts */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = ["💖","❤️","💕","💘","🤍","🥰"][Math.floor(Math.random()*6)];
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+}, 900);
+</script>
+
+</body>
+</html>
